@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundless Black 2 Patcher</title>
+<meta name="description" content="Black 2, with all 1025 Pokémon, modern mechanics, and a second region.">
+<meta name="theme-color" content="#5aa9ff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boundless Black 2">
+<meta property="og:title" content="Boundless Black 2 Patcher">
+<meta property="og:description" content="Black 2, with all 1025 Pokémon, modern mechanics, and a second region.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://magickappy.github.io/boundless-black-2/download/">
+<meta property="og:url" content="https://magickappy.github.io/boundless-black-2/download/">
+<meta property="og:image" content="https://magickappy.github.io/boundless-black-2/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boundless Black 2">
+<link rel="stylesheet" href="./rom-patcher-js/style.css">
+<script src="./rom-patcher-js/RomPatcher.webapp.js"></script>
+<style>
+:root{--bg:#15171c;--card:#1f232b;--line:#2e3440;--text:#e6e8ec;--muted:#9aa3b2;--accent:#5aa9ff;--fill:#2b6cd4;--good:#4cc38a;--warn:#e7b04b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 28px;font-size:1.05rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 18px}
+.step{margin:0 0 14px}
+.small{color:var(--muted);font-size:.9rem;margin:16px 0 0}
+.files{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;word-break:break-all}
+a{color:var(--accent)}
+/* Rom Patcher JS's box, in the page's colours */
+#rom-patcher-container{background:transparent;color:var(--text);padding:6px 0 0;max-width:none}
+#rom-patcher-container .text-muted{color:var(--muted)}
+#rom-patcher-container input[type=file],#rom-patcher-container select{background:#11141a;color:var(--text);border:1px solid var(--line);border-radius:8px}
+#rom-patcher-container input[type=file].valid{background-color:#173324;border-color:var(--good)}
+#rom-patcher-container input[type=file].valid:not(:disabled):not(.empty):hover{background-color:#1d3f2c}
+#rom-patcher-container input[type=file].invalid{background-color:#3a1d21;border-color:#ff7b7b}
+#rom-patcher-container input[type=file].invalid:not(:disabled):not(.empty):hover{background-color:#47232a}
+#rom-patcher-container input[type=file]:not(.valid):not(.invalid):hover:not(:disabled){background-color:#1a1e26}
+#rom-patcher-button-apply{background:var(--fill);color:#fff;border:0;border-radius:8px;padding:10px 28px;font-weight:700;font-size:1rem;cursor:pointer}
+#rom-patcher-button-apply:disabled{opacity:.45;cursor:default}
+/* Rom Patcher JS shows these itself; the page has one patch and checks the ROM for the player */
+#rom-patcher-row-file-patch,#rom-patcher-rom-info,#rom-patcher-row-patch-requirements{display:none!important}
+.credit{color:var(--muted);font-size:.8rem;text-align:center;margin:0}
+.credit a{color:var(--muted)}
+.sitebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+.sitebar .brand{color:var(--text);font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.sitebar nav{display:flex;gap:18px}
+.sitebar nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+.sitebar nav a:hover,.sitebar nav a[aria-current]{color:var(--text)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+dt{color:var(--muted)}dd{margin:0}
+.version{display:inline-block;vertical-align:middle;font-size:.95rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin-left:6px}
+@media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style>
+<script>
+var patchInfo = {"file": "boundless-black-2-v1.0.xdelta", "name": "Boundless Black 2", "description": "Black 2, with all 1025 Pokémon, modern mechanics, and a second region.", "outputName": "Boundless Black 2 v1.0", "inputCrc32": "d4427fd1"};
+window.addEventListener('load', function () {
+  try {
+    RomPatcherWeb.initialize({
+      language: 'en', requireValidation: true, allowDropFiles: true,
+      // Rom Patcher JS skips the checksum of a ROM past 64 MB (Black 2 is 512 MB) and would then patch
+      // any ROM; check every ROM, after its own call, so Apply stays off until the ROM is the right one
+      onloadrom: function () {
+        setTimeout(function () {
+          RomPatcherWeb.calculateCurrentRomChecksums(true);
+          RomPatcherWeb.setErrorMessage('Checking your ROM...', 'warning');
+        }, 0);
+      },
+      onvalidaterom: function (rom, valid) {
+        if (!valid)
+          RomPatcherWeb.setErrorMessage('Wrong ROM. This needs an unmodified Pokémon Black 2 ROM.');
+      }
+    }, patchInfo);
+  } catch (err) {
+    var box = document.getElementById('rom-patcher-container');
+    box.textContent = /incompatible browser|RomPatcherWeb/i.test(err.message)
+      ? 'Your browser is too old for this patcher; try a current Chrome, Firefox or Edge.' : err.message;
+    box.style.color = '#ff7b7b';
+  }
+});
+</script>
+</head>
+<body>
+<header class="sitebar"><a class="brand" href="../">Boundless Black 2</a><nav><a href="../download/" aria-current="page">Download</a><a href="../docs/">Documentation</a><a href="../credits/">Credits</a></nav></header>
+<main>
+  <h1>Boundless Black 2 <span class="version">v1.0</span></h1>
+
+  <section>
+    <p class="step">Choose your Pokémon Black 2 ROM, then press <strong>Apply patch</strong>.</p>
+    <div id="rom-patcher-container">
+      <div class="rom-patcher-row margin-bottom" id="rom-patcher-row-file-rom">
+        <div class="text-right"><label for="rom-patcher-input-file-rom">ROM:</label></div>
+        <div class="rom-patcher-container-input"><input type="file" id="rom-patcher-input-file-rom" class="empty" accept=".nds" disabled></div>
+      </div>
+      <div class="margin-bottom text-selectable text-mono text-muted" id="rom-patcher-rom-info">
+        <div class="rom-patcher-row"><div class="text-right">CRC32:</div><div class="text-truncate"><span id="rom-patcher-span-crc32"></span></div></div>
+        <div class="rom-patcher-row"><div class="text-right">MD5:</div><div class="text-truncate"><span id="rom-patcher-span-md5"></span></div></div>
+        <div class="rom-patcher-row"><div class="text-right">SHA-1:</div><div class="text-truncate"><span id="rom-patcher-span-sha1"></span></div></div>
+        <div class="rom-patcher-row" id="rom-patcher-row-info-rom"><div class="text-right">ROM:</div><div class="text-truncate"><span id="rom-patcher-span-rom-info"></span></div></div>
+      </div>
+      <div class="rom-patcher-row margin-bottom" id="rom-patcher-row-file-patch">
+        <div class="text-right"><label for="rom-patcher-select-patch">Patch:</label></div>
+        <div class="rom-patcher-container-input"><select id="rom-patcher-select-patch"></select></div>
+      </div>
+      <div class="rom-patcher-row margin-bottom text-selectable text-mono text-muted" id="rom-patcher-row-patch-requirements">
+        <div class="text-right text-mono" id="rom-patcher-patch-requirements-type">ROM requirements:</div>
+        <div class="text-truncate" id="rom-patcher-patch-requirements-value"></div>
+      </div>
+      <div class="text-center" id="rom-patcher-row-apply">
+        <div id="rom-patcher-row-error-message" class="margin-bottom"><span id="rom-patcher-error-message"></span></div>
+        <button id="rom-patcher-button-apply" disabled>Apply patch</button>
+      </div>
+    </div>
+    <p class="small">You get <code>Boundless Black 2 v1.0.nds</code>. Play it in <a href="https://melonds.kuribo64.net/" target="_blank" rel="noopener">melonDS</a>.
+      Your ROM is not uploaded.</p>
+  </section>
+
+  <div class="files">
+    <dl>
+      <dt>Version</dt><dd class="mono">1.0</dd>
+      <dt>ROM needed (CRC32)</dt><dd class="mono">D4427FD1</dd>
+      <dt>ROM needed (SHA-1)</dt><dd class="mono">e51e6dfb8678a3d19dcd2a10691b96a569ca0abb</dd>
+      <dt>Patched ROM (SHA-256)</dt><dd class="mono">82a410cd4b6701231f374a6b2b26ab6f1b0a9a7ecad570a9e6fef7cd980269b6</dd>
+      <dt>Patch only</dt><dd><a href="./boundless-black-2-v1.0.xdelta" download>boundless-black-2-v1.0.xdelta</a> (66 MB, for other patchers)</dd>
+    </dl>
+  </div>
+
+  <p class="credit">Patcher: <a href="https://github.com/marcrobledo/RomPatcher.js" target="_blank" rel="noopener">Rom Patcher JS</a></p>
+</main>
+</body>
+</html>
